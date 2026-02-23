@@ -56,89 +56,175 @@ export default function PropertyEditor({ property, onSaved, onCancel }: Props) {
     }
   };
 
-  const inputClass = "w-full px-3 py-2.5 rounded-xl bg-slate-800/60 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-teal-500/50 focus:outline-none text-sm";
-
   return (
-    <div>
-      <button onClick={onCancel} className="text-sm text-slate-500 hover:text-slate-300 mb-4">← Back</button>
-      <h2 className="text-lg font-bold text-slate-100 mb-5">
+    <div className="animate-fadeIn">
+      <button
+        onClick={onCancel}
+        className="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 apple-button font-medium mb-4"
+      >
+        ← Back
+      </button>
+      <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-5">
         {property ? "Edit Property" : "Add Property"}
       </h2>
 
-      {error && <p className="text-red-400 text-sm mb-4 p-3 rounded-lg bg-red-900/20">{error}</p>}
+      <div className="apple-card rounded-2xl shadow-md p-6 card-enter">
+        {error && (
+          <p className="text-red-500 text-sm mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-900/20">
+            {error}
+          </p>
+        )}
 
-      <div className="space-y-4">
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Property Name *</label>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Main House" className={inputClass} />
-        </div>
-
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Address</label>
-          <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="123 Main St" className={inputClass} />
-        </div>
-
-        <div className="grid grid-cols-3 gap-3">
+        <div className="space-y-4">
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">City</label>
-            <input value={city} onChange={(e) => setCity(e.target.value)} className={inputClass} />
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+              Property Name *
+            </label>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Main House"
+              className="modern-input w-full"
+            />
           </div>
-          <div>
-            <label className="text-xs text-slate-400 mb-1 block">State</label>
-            <input value={state} onChange={(e) => setState(e.target.value)} className={inputClass} />
-          </div>
-          <div>
-            <label className="text-xs text-slate-400 mb-1 block">ZIP</label>
-            <input value={zipCode} onChange={(e) => setZipCode(e.target.value)} className={inputClass} />
-          </div>
-        </div>
 
-        <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Type</label>
-            <select value={propertyType} onChange={(e) => setPropertyType(e.target.value)} className={inputClass}>
-              <option value="">Select...</option>
-              {PROPERTY_TYPES.map((t) => <option key={t} value={t} className="capitalize">{t}</option>)}
-            </select>
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+              Address
+            </label>
+            <input
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="123 Main St"
+              className="modern-input w-full"
+            />
           </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+                City
+              </label>
+              <input
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className="modern-input w-full"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+                State
+              </label>
+              <input
+                value={state}
+                onChange={(e) => setState(e.target.value)}
+                className="modern-input w-full"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+                ZIP
+              </label>
+              <input
+                value={zipCode}
+                onChange={(e) => setZipCode(e.target.value)}
+                className="modern-input w-full"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+                Type
+              </label>
+              <select
+                value={propertyType}
+                onChange={(e) => setPropertyType(e.target.value)}
+                className="modern-input w-full"
+              >
+                <option value="">Select...</option>
+                {PROPERTY_TYPES.map((t) => <option key={t} value={t} className="capitalize">{t}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+                Year Built
+              </label>
+              <input
+                type="number"
+                value={yearBuilt}
+                onChange={(e) => setYearBuilt(e.target.value)}
+                className="modern-input w-full"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+                Purchase Date
+              </label>
+              <input
+                type="date"
+                value={purchaseDate}
+                onChange={(e) => setPurchaseDate(e.target.value)}
+                className="modern-input w-full"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+                Purchase Price
+              </label>
+              <input
+                type="number"
+                value={purchasePrice}
+                onChange={(e) => setPurchasePrice(e.target.value)}
+                placeholder="250000"
+                className="modern-input w-full"
+              />
+            </div>
+          </div>
+
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Year Built</label>
-            <input type="number" value={yearBuilt} onChange={(e) => setYearBuilt(e.target.value)} className={inputClass} />
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+              Square Footage
+            </label>
+            <input
+              type="number"
+              value={sqFeet}
+              onChange={(e) => setSqFeet(e.target.value)}
+              className="modern-input w-full"
+            />
           </div>
-        </div>
 
-        <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Purchase Date</label>
-            <input type="date" value={purchaseDate} onChange={(e) => setPurchaseDate(e.target.value)} className={inputClass} />
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+              Notes
+            </label>
+            <textarea
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              rows={3}
+              className="modern-input w-full"
+            />
           </div>
-          <div>
-            <label className="text-xs text-slate-400 mb-1 block">Purchase Price</label>
-            <input type="number" value={purchasePrice} onChange={(e) => setPurchasePrice(e.target.value)} placeholder="250000" className={inputClass} />
+
+          <div className="flex gap-3 pt-2">
+            <button
+              onClick={handleSave}
+              disabled={saving || !name.trim()}
+              className="flex-1 bg-gradient-to-r from-teal-500 to-teal-600 text-white px-5 py-3 rounded-xl font-semibold apple-button shadow-sm disabled:opacity-50"
+            >
+              {saving ? "Saving..." : property ? "Update" : "Add Property"}
+            </button>
+            <button
+              onClick={onCancel}
+              className="apple-card rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 apple-button shadow-sm"
+            >
+              Cancel
+            </button>
           </div>
-        </div>
-
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Square Footage</label>
-          <input type="number" value={sqFeet} onChange={(e) => setSqFeet(e.target.value)} className={inputClass} />
-        </div>
-
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Notes</label>
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className={inputClass} />
-        </div>
-
-        <div className="flex gap-3">
-          <button
-            onClick={handleSave}
-            disabled={saving || !name.trim()}
-            className="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-medium text-sm transition-colors disabled:opacity-50"
-          >
-            {saving ? "Saving..." : property ? "Update" : "Add Property"}
-          </button>
-          <button onClick={onCancel} className="px-6 py-2.5 rounded-xl bg-slate-800 text-slate-400 hover:bg-slate-700 text-sm transition-colors">
-            Cancel
-          </button>
         </div>
       </div>
     </div>

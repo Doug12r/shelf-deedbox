@@ -34,12 +34,12 @@ export default function ContractorList() {
   }
 
   return (
-    <div>
+    <div className="animate-fadeIn">
       <div className="flex items-center justify-between mb-5">
-        <h2 className="text-lg font-bold text-slate-100">Contractors</h2>
+        <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100">Contractors</h2>
         <button
           onClick={() => setEditor({ show: true, contractor: null })}
-          className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium transition-colors"
+          className="bg-gradient-to-r from-teal-500 to-teal-600 text-white px-5 py-3 rounded-xl font-semibold apple-button shadow-sm text-sm"
         >
           + Add Contact
         </button>
@@ -50,11 +50,11 @@ export default function ContractorList() {
           <button
             key={t}
             onClick={() => setTradeFilter(t)}
-            className={`px-3 py-1.5 rounded-full text-xs transition-colors ${
+            className={
               tradeFilter === t
-                ? "bg-teal-600/20 text-teal-400 border border-teal-500/40"
-                : "bg-slate-800/60 text-slate-500 border border-slate-700/40 hover:text-slate-300"
-            }`}
+                ? "bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-full px-3.5 py-1.5 text-xs font-semibold apple-button shadow-sm"
+                : "apple-card rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 apple-button"
+            }
           >
             {t === "all" ? "All" : t.charAt(0).toUpperCase() + t.slice(1)}
           </button>
@@ -62,46 +62,48 @@ export default function ContractorList() {
       </div>
 
       {contractors.length === 0 ? (
-        <div className="text-center py-16">
+        <div className="apple-card rounded-2xl shadow-md p-12 text-center card-enter">
           <p className="text-4xl mb-3">👷</p>
-          <p className="text-slate-400">No contractors yet.</p>
-          <p className="text-slate-500 text-sm mt-1">Build your home services address book.</p>
+          <p className="text-slate-500 dark:text-slate-400">No contractors yet.</p>
+          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Build your home services address book.</p>
         </div>
       ) : (
         <div className="space-y-2">
           {contractors.map((c) => (
-            <div key={c.id} className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/60">
+            <div key={c.id} className="apple-card rounded-2xl shadow-md p-4 card-enter">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-medium text-slate-200">{c.name}</p>
-                  <div className="flex gap-2 mt-1 text-xs text-slate-500">
+                  <p className="font-medium text-gray-800 dark:text-gray-100">{c.name}</p>
+                  <div className="flex gap-2 mt-1 text-xs text-slate-500 dark:text-slate-400">
                     {c.company && <span>{c.company}</span>}
                     {c.trade && <span className="capitalize">· {c.trade}</span>}
                   </div>
                   <div className="flex gap-3 mt-2 text-xs">
                     {c.phone && (
-                      <a href={`tel:${c.phone}`} className="text-teal-400 hover:text-teal-300">{c.phone}</a>
+                      <a href={`tel:${c.phone}`} className="text-teal-600 dark:text-teal-400 hover:text-teal-500 dark:hover:text-teal-300 font-medium">{c.phone}</a>
                     )}
                     {c.email && (
-                      <a href={`mailto:${c.email}`} className="text-teal-400 hover:text-teal-300">{c.email}</a>
+                      <a href={`mailto:${c.email}`} className="text-teal-600 dark:text-teal-400 hover:text-teal-500 dark:hover:text-teal-300 font-medium">{c.email}</a>
                     )}
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {c.rating && (
-                    <span className="text-sm text-amber-400">
-                      {"★".repeat(c.rating)}{"☆".repeat(5 - c.rating)}
+                    <span className="text-2xl">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <span key={n} className={n <= c.rating! ? "text-amber-400" : "text-slate-300 dark:text-slate-600"}>★</span>
+                      ))}
                     </span>
                   )}
                   <button
                     onClick={() => setEditor({ show: true, contractor: c })}
-                    className="text-xs px-2 py-1 rounded-lg bg-slate-800 text-slate-400 hover:bg-slate-700 transition-colors"
+                    className="apple-card rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 apple-button shadow-sm"
                   >
                     Edit
                   </button>
                   <button
                     onClick={() => handleDelete(c.id)}
-                    className="text-xs px-2 py-1 rounded-lg bg-slate-800 text-red-400 hover:bg-slate-700 transition-colors"
+                    className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-xl px-3 py-1.5 text-xs font-medium apple-button"
                   >
                     Del
                   </button>

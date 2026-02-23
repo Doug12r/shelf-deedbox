@@ -35,7 +35,7 @@ export default function PropertyDetail({ propertyId, onBack }: Props) {
   }
 
   if (!property) {
-    return <p className="text-slate-500">Loading...</p>;
+    return <p className="text-slate-500 dark:text-slate-400">Loading...</p>;
   }
 
   const handleDelete = async () => {
@@ -45,76 +45,103 @@ export default function PropertyDetail({ propertyId, onBack }: Props) {
   };
 
   return (
-    <div>
-      <button onClick={onBack} className="text-sm text-slate-500 hover:text-slate-300 mb-4">← Properties</button>
+    <div className="animate-fadeIn">
+      <button
+        onClick={onBack}
+        className="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 apple-button font-medium mb-4"
+      >
+        ← Properties
+      </button>
 
-      <div className="flex items-start justify-between mb-6">
-        <div>
-          <h2 className="text-xl font-bold text-slate-100">{property.name}</h2>
-          {property.address && (
-            <p className="text-sm text-slate-400 mt-1">
-              {property.address}{property.city ? `, ${property.city}` : ""}{property.state ? `, ${property.state}` : ""} {property.zip_code || ""}
-            </p>
-          )}
-        </div>
-        <div className="flex gap-2">
-          <button onClick={() => setEditing(true)} className="text-xs px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 hover:bg-slate-700 transition-colors">
-            Edit
-          </button>
-          <button onClick={handleDelete} className="text-xs px-3 py-1.5 rounded-lg bg-slate-800 text-red-400 hover:bg-slate-700 transition-colors">
-            Delete
-          </button>
+      {/* Header Card */}
+      <div className="apple-card rounded-2xl shadow-md p-6 mb-6 card-enter">
+        <div className="flex items-start justify-between">
+          <div>
+            <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{property.name}</h2>
+            {property.address && (
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                {property.address}{property.city ? `, ${property.city}` : ""}{property.state ? `, ${property.state}` : ""} {property.zip_code || ""}
+              </p>
+            )}
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setEditing(true)}
+              className="apple-card rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 apple-button shadow-sm"
+            >
+              Edit
+            </button>
+            <button
+              onClick={handleDelete}
+              className="apple-card rounded-xl px-4 py-2.5 text-sm font-medium text-red-500 dark:text-red-400 apple-button shadow-sm"
+            >
+              Delete
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Property Details */}
+      {/* Property Details Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {property.property_type && (
-          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/40">
-            <p className="text-xs text-slate-500">Type</p>
-            <p className="text-sm text-slate-200 capitalize mt-0.5">{property.property_type}</p>
+          <div className="apple-card rounded-2xl shadow-md p-4 card-enter">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Type</p>
+            <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 capitalize">{property.property_type}</p>
           </div>
         )}
         {property.sq_feet && (
-          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/40">
-            <p className="text-xs text-slate-500">Size</p>
-            <p className="text-sm text-slate-200 mt-0.5">{property.sq_feet.toLocaleString()} sqft</p>
+          <div className="apple-card rounded-2xl shadow-md p-4 card-enter">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Size</p>
+            <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">{property.sq_feet.toLocaleString()} sqft</p>
           </div>
         )}
         {property.year_built && (
-          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/40">
-            <p className="text-xs text-slate-500">Built</p>
-            <p className="text-sm text-slate-200 mt-0.5">{property.year_built}</p>
+          <div className="apple-card rounded-2xl shadow-md p-4 card-enter">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Built</p>
+            <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">{property.year_built}</p>
           </div>
         )}
         {property.purchase_price != null && (
-          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/40">
-            <p className="text-xs text-slate-500">Price</p>
-            <p className="text-sm text-teal-400 font-medium mt-0.5">${property.purchase_price.toLocaleString()}</p>
+          <div className="apple-card rounded-2xl shadow-md p-4 card-enter">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Price</p>
+            <p className="text-sm font-semibold text-teal-600 dark:text-teal-400">${property.purchase_price.toLocaleString()}</p>
           </div>
         )}
       </div>
 
+      {/* Notes */}
       {property.notes && (
-        <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800/40 mb-6">
-          <p className="text-sm text-slate-300 leading-relaxed">{property.notes}</p>
+        <div className="apple-card rounded-2xl shadow-md p-4 mb-6 card-enter">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">Notes</p>
+          <p className="text-sm text-gray-800 dark:text-gray-100 leading-relaxed">{property.notes}</p>
         </div>
       )}
 
       {/* Linked Items */}
-      <div className="space-y-4">
+      <div className="space-y-5">
         {docs.length > 0 && (
-          <div>
-            <h3 className="text-sm font-medium text-slate-400 mb-2">Documents ({docs.length})</h3>
-            <div className="space-y-1">
+          <div className="animate-fadeIn">
+            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-3">
+              Documents ({docs.length})
+            </h3>
+            <div className="apple-card rounded-2xl shadow-md divide-y divide-slate-200/60 dark:divide-slate-700/40 card-enter">
               {docs.map((d) => (
-                <div key={d.id} className="flex items-center justify-between p-2 rounded-lg bg-slate-900/40">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm">📄</span>
-                    <span className="text-sm text-slate-300">{d.title}</span>
-                    <span className="text-xs text-slate-600">{d.category}</span>
+                <div key={d.id} className="flex items-center justify-between px-4 py-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="text-base">📄</span>
+                    <div className="min-w-0">
+                      <span className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate block">{d.title}</span>
+                      {d.category && (
+                        <span className="text-xs text-slate-400 dark:text-slate-500">{d.category}</span>
+                      )}
+                    </div>
                   </div>
-                  <a href={api.documentUrl(d.id)} target="_blank" rel="noreferrer" className="text-xs text-teal-400 hover:text-teal-300">
+                  <a
+                    href={api.documentUrl(d.id)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-medium text-teal-600 dark:text-teal-400 hover:text-teal-500 dark:hover:text-teal-300 apple-button shrink-0 ml-3"
+                  >
                     View
                   </a>
                 </div>
@@ -122,27 +149,37 @@ export default function PropertyDetail({ propertyId, onBack }: Props) {
             </div>
           </div>
         )}
+
         {renovations.length > 0 && (
-          <div>
-            <h3 className="text-sm font-medium text-slate-400 mb-2">Renovations ({renovations.length})</h3>
-            <div className="space-y-1">
+          <div className="animate-fadeIn">
+            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-3">
+              Renovations ({renovations.length})
+            </h3>
+            <div className="apple-card rounded-2xl shadow-md divide-y divide-slate-200/60 dark:divide-slate-700/40 card-enter">
               {renovations.map((r) => (
-                <div key={r.id} className="flex items-center justify-between p-2 rounded-lg bg-slate-900/40">
-                  <span className="text-sm text-slate-300">{r.title}</span>
-                  <span className="text-xs text-slate-500 capitalize">{r.status.replace("_", " ")}</span>
+                <div key={r.id} className="flex items-center justify-between px-4 py-3">
+                  <span className="text-sm font-medium text-gray-800 dark:text-gray-100">{r.title}</span>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-700/50 dark:text-slate-300 font-medium capitalize">
+                    {r.status.replace("_", " ")}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
         )}
+
         {appliances.length > 0 && (
-          <div>
-            <h3 className="text-sm font-medium text-slate-400 mb-2">Appliances ({appliances.length})</h3>
-            <div className="space-y-1">
+          <div className="animate-fadeIn">
+            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-3">
+              Appliances ({appliances.length})
+            </h3>
+            <div className="apple-card rounded-2xl shadow-md divide-y divide-slate-200/60 dark:divide-slate-700/40 card-enter">
               {appliances.map((a) => (
-                <div key={a.id} className="flex items-center justify-between p-2 rounded-lg bg-slate-900/40">
-                  <span className="text-sm text-slate-300">{a.name}</span>
-                  <span className="text-xs text-slate-500">{a.brand || ""}</span>
+                <div key={a.id} className="flex items-center justify-between px-4 py-3">
+                  <span className="text-sm font-medium text-gray-800 dark:text-gray-100">{a.name}</span>
+                  {a.brand && (
+                    <span className="text-xs text-slate-400 dark:text-slate-500">{a.brand}</span>
+                  )}
                 </div>
               ))}
             </div>

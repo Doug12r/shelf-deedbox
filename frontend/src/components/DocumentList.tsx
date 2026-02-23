@@ -5,6 +5,22 @@ import DocumentUploader from "./DocumentUploader";
 
 const CATEGORIES = ["all", "deed", "mortgage", "insurance", "warranty", "manual", "inspection", "tax", "receipt", "other"];
 
+const MIME_ICONS: Record<string, string> = {
+  pdf: "\uD83D\uDCD5",
+  image: "\uD83D\uDDBC\uFE0F",
+  word: "\uD83D\uDCD8",
+  text: "\uD83D\uDCC4",
+  default: "\uD83D\uDCC1",
+};
+
+function getMimeIcon(mimeType: string): string {
+  if (mimeType.includes("pdf")) return MIME_ICONS.pdf;
+  if (mimeType.includes("image")) return MIME_ICONS.image;
+  if (mimeType.includes("word") || mimeType.includes("doc")) return MIME_ICONS.word;
+  if (mimeType.includes("text")) return MIME_ICONS.text;
+  return MIME_ICONS.default;
+}
+
 export default function DocumentList() {
   const [docs, setDocs] = useState<Doc[]>([]);
   const [properties, setProperties] = useState<Property[]>([]);
@@ -45,77 +61,87 @@ export default function DocumentList() {
   }
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-5">
-        <h2 className="text-lg font-bold text-slate-100">Documents</h2>
+    <div className="animate-fadeIn">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Documents</h2>
         <button
           onClick={() => setShowUpload(true)}
-          className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-medium transition-colors"
+          className="bg-gradient-to-r from-teal-500 to-teal-600 text-white px-5 py-3 rounded-xl font-semibold apple-button shadow-sm text-sm"
         >
           + Upload
         </button>
       </div>
 
-      {/* Filters */}
+      {/* Category Filter Pills */}
       <div className="flex flex-wrap gap-2 mb-4">
         {CATEGORIES.map((c) => (
           <button
             key={c}
             onClick={() => setCategory(c)}
-            className={`px-3 py-1.5 rounded-full text-xs transition-colors ${
+            className={
               category === c
-                ? "bg-teal-600/20 text-teal-400 border border-teal-500/40"
-                : "bg-slate-800/60 text-slate-500 border border-slate-700/40 hover:text-slate-300"
-            }`}
+                ? "bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-full px-3.5 py-1.5 text-xs font-semibold apple-button shadow-sm"
+                : "apple-card rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 apple-button"
+            }
           >
             {c === "all" ? "All" : c.charAt(0).toUpperCase() + c.slice(1)}
           </button>
         ))}
       </div>
 
+      {/* Property Filter */}
       {properties.length > 1 && (
         <select
           value={propertyFilter}
           onChange={(e) => setPropertyFilter(e.target.value)}
-          className="mb-4 px-3 py-2 rounded-xl bg-slate-800/60 border border-slate-700 text-slate-300 text-sm focus:outline-none"
+          className="modern-input mb-5 max-w-xs text-sm"
         >
           <option value="">All Properties</option>
           {properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
       )}
 
+      {/* Document List */}
       {docs.length === 0 ? (
-        <div className="text-center py-16">
-          <p className="text-4xl mb-3">📁</p>
-          <p className="text-slate-400">No documents yet.</p>
-          <p className="text-slate-500 text-sm mt-1">Upload deeds, warranties, manuals, and more.</p>
+        <div className="apple-card rounded-2xl shadow-md p-12 text-center card-enter">
+          <p className="text-4xl mb-3">{"\uD83D\uDCC1"}</p>
+          <p className="text-gray-800 dark:text-gray-100 font-medium">No documents yet</p>
+          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Upload deeds, warranties, manuals, and more.</p>
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-3">
           {docs.map((d) => (
-            <div key={d.id} className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/60 flex items-center gap-3">
-              <span className="text-2xl">{d.mime_type.includes("pdf") ? "📕" : d.mime_type.includes("image") ? "🖼️" : "📄"}</span>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-slate-200 truncate">{d.title}</p>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  {d.category} · {d.filename} · {formatSize(d.size_bytes)}
-                </p>
-                {d.notes && <p className="text-xs text-slate-600 mt-0.5 truncate">{d.notes}</p>}
+            <div key={d.id} className="apple-card rounded-2xl shadow-md p-4 card-enter flex items-center gap-4">
+              <div className="text-3xl shrink-0 w-10 h-10 flex items-center justify-center">
+                {getMimeIcon(d.mime_type)}
               </div>
-              <div className="flex gap-1 shrink-0">
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 truncate">{d.title}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <span className="inline-flex items-center gap-1">
+                    <span className="capitalize">{d.category}</span>
+                    <span className="text-slate-300 dark:text-slate-600">{"\u00B7"}</span>
+                    <span className="truncate">{d.filename}</span>
+                    <span className="text-slate-300 dark:text-slate-600">{"\u00B7"}</span>
+                    <span className="whitespace-nowrap">{formatSize(d.size_bytes)}</span>
+                  </span>
+                </p>
+                {d.notes && <p className="text-xs text-slate-400 dark:text-slate-500 mt-1 truncate">{d.notes}</p>}
+              </div>
+              <div className="flex gap-2 shrink-0">
                 <a
                   href={api.documentUrl(d.id)}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs px-2 py-1 rounded-lg bg-slate-800 text-teal-400 hover:bg-slate-700 transition-colors"
+                  className="apple-card rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 apple-button shadow-sm"
                 >
                   View
                 </a>
                 <button
                   onClick={() => handleDelete(d.id)}
-                  className="text-xs px-2 py-1 rounded-lg bg-slate-800 text-red-400 hover:bg-slate-700 transition-colors"
+                  className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-xl px-3 py-1.5 text-xs font-medium apple-button"
                 >
-                  Del
+                  Delete
                 </button>
               </div>
             </div>

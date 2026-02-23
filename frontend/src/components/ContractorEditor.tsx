@@ -50,84 +50,86 @@ export default function ContractorEditor({ contractor, onSaved, onCancel }: Prop
     }
   };
 
-  const inputClass = "w-full px-3 py-2.5 rounded-xl bg-slate-800/60 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-teal-500/50 focus:outline-none text-sm";
-
   return (
-    <div>
-      <button onClick={onCancel} className="text-sm text-slate-500 hover:text-slate-300 mb-4">← Back</button>
-      <h2 className="text-lg font-bold text-slate-100 mb-5">
+    <div className="animate-fadeIn">
+      <button onClick={onCancel} className="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 apple-button font-medium mb-4">
+        ← Back
+      </button>
+      <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-5">
         {contractor ? "Edit Contractor" : "Add Contractor"}
       </h2>
 
-      {error && <p className="text-red-400 text-sm mb-4 p-3 rounded-lg bg-red-900/20">{error}</p>}
+      {error && <p className="text-red-500 text-sm mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-900/20">{error}</p>}
 
-      <div className="space-y-4">
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Name *</label>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="John Smith" className={inputClass} />
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
+      <div className="apple-card rounded-2xl shadow-md p-4 card-enter">
+        <div className="space-y-4">
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Company</label>
-            <input value={company} onChange={(e) => setCompany(e.target.value)} className={inputClass} />
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Name *</label>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="John Smith" className="modern-input" />
           </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Company</label>
+              <input value={company} onChange={(e) => setCompany(e.target.value)} className="modern-input" />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Trade</label>
+              <select value={trade} onChange={(e) => setTrade(e.target.value)} className="modern-input">
+                <option value="">Select...</option>
+                {TRADES.map((t) => <option key={t} value={t} className="capitalize">{t}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Phone</label>
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="555-0123" className="modern-input" />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Email</label>
+              <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="john@example.com" className="modern-input" />
+            </div>
+          </div>
+
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Trade</label>
-            <select value={trade} onChange={(e) => setTrade(e.target.value)} className={inputClass}>
-              <option value="">Select...</option>
-              {TRADES.map((t) => <option key={t} value={t} className="capitalize">{t}</option>)}
-            </select>
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Website</label>
+            <input value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="https://..." className="modern-input" />
           </div>
-        </div>
 
-        <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Phone</label>
-            <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="555-0123" className={inputClass} />
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Rating</label>
+            <div className="flex gap-1">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button
+                  key={n}
+                  onClick={() => setRating(rating === n ? 0 : n)}
+                  className={`text-2xl apple-button transition-colors ${n <= rating ? "text-amber-400" : "text-slate-300 dark:text-slate-600 hover:text-slate-400 dark:hover:text-slate-500"}`}
+                >
+                  ★
+                </button>
+              ))}
+            </div>
           </div>
+
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Email</label>
-            <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="john@example.com" className={inputClass} />
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Notes</label>
+            <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="modern-input" />
           </div>
-        </div>
 
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Website</label>
-          <input value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="https://..." className={inputClass} />
-        </div>
-
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Rating</label>
-          <div className="flex gap-1">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <button
-                key={n}
-                onClick={() => setRating(rating === n ? 0 : n)}
-                className={`text-2xl transition-colors ${n <= rating ? "text-amber-400" : "text-slate-700 hover:text-slate-500"}`}
-              >
-                ★
-              </button>
-            ))}
+          <div className="flex gap-3 pt-2">
+            <button
+              onClick={handleSave}
+              disabled={saving || !name.trim()}
+              className="flex-1 bg-gradient-to-r from-teal-500 to-teal-600 text-white px-5 py-3 rounded-xl font-semibold apple-button shadow-sm disabled:opacity-50"
+            >
+              {saving ? "Saving..." : contractor ? "Update" : "Add Contractor"}
+            </button>
+            <button onClick={onCancel} className="apple-card rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 apple-button shadow-sm">
+              Cancel
+            </button>
           </div>
-        </div>
-
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Notes</label>
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className={inputClass} />
-        </div>
-
-        <div className="flex gap-3">
-          <button
-            onClick={handleSave}
-            disabled={saving || !name.trim()}
-            className="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-medium text-sm transition-colors disabled:opacity-50"
-          >
-            {saving ? "Saving..." : contractor ? "Update" : "Add Contractor"}
-          </button>
-          <button onClick={onCancel} className="px-6 py-2.5 rounded-xl bg-slate-800 text-slate-400 hover:bg-slate-700 text-sm transition-colors">
-            Cancel
-          </button>
         </div>
       </div>
     </div>

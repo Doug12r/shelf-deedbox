@@ -62,94 +62,97 @@ export default function MaintenanceEditor({ task, onSaved, onCancel }: Props) {
     }
   };
 
-  const inputClass = "w-full px-3 py-2.5 rounded-xl bg-slate-800/60 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-teal-500/50 focus:outline-none text-sm";
-
   return (
-    <div>
-      <button onClick={onCancel} className="text-sm text-slate-500 hover:text-slate-300 mb-4">← Back</button>
-      <h2 className="text-lg font-bold text-slate-100 mb-5">
+    <div className="animate-fadeIn">
+      <button onClick={onCancel} className="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 apple-button font-medium mb-4">
+        ← Back
+      </button>
+      <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-5">
         {task ? "Edit Task" : "Add Maintenance Task"}
       </h2>
 
-      {error && <p className="text-red-400 text-sm mb-4 p-3 rounded-lg bg-red-900/20">{error}</p>}
+      {error && <p className="text-red-500 text-sm mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-900/20">{error}</p>}
 
       {/* Quick Add */}
       {!task && (
-        <div className="mb-5">
-          <p className="text-xs text-slate-500 mb-2">Quick add:</p>
-          <div className="flex flex-wrap gap-2">
+        <div className="mb-5 animate-fadeIn">
+          <p className="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-3">Quick add</p>
+          <div className="grid grid-cols-2 gap-2">
             {COMMON_TASKS.map((ct) => (
               <button
                 key={ct.title}
                 onClick={() => { setTitle(ct.title); setFrequencyDays(ct.frequency.toString()); }}
-                className="px-3 py-1.5 rounded-full text-xs bg-slate-800/60 text-slate-400 border border-slate-700/40 hover:text-teal-400 hover:border-teal-600/40 transition-colors"
+                className="apple-card rounded-2xl shadow-md p-4 text-left apple-button card-enter hover:border-teal-500/30 transition-colors"
               >
-                {ct.title}
+                <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{ct.title}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Every {ct.frequency} days</p>
               </button>
             ))}
           </div>
         </div>
       )}
 
-      <div className="space-y-4">
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Title *</label>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Replace HVAC filter" className={inputClass} />
-        </div>
-
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Description</label>
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={inputClass} />
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
+      <div className="apple-card rounded-2xl shadow-md p-4 card-enter">
+        <div className="space-y-4">
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Frequency (days)</label>
-            <input type="number" value={frequencyDays} onChange={(e) => setFrequencyDays(e.target.value)} placeholder="90" className={inputClass} />
-            <p className="text-xs text-slate-600 mt-1">Leave empty for one-time tasks</p>
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Title *</label>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Replace HVAC filter" className="modern-input" />
           </div>
+
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Next Due</label>
-            <input type="date" value={nextDue} onChange={(e) => setNextDue(e.target.value)} className={inputClass} />
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Description</label>
+            <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className="modern-input" />
           </div>
-        </div>
 
-        {properties.length > 0 && (
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Frequency (days)</label>
+              <input type="number" value={frequencyDays} onChange={(e) => setFrequencyDays(e.target.value)} placeholder="90" className="modern-input" />
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Leave empty for one-time tasks</p>
+            </div>
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Next Due</label>
+              <input type="date" value={nextDue} onChange={(e) => setNextDue(e.target.value)} className="modern-input" />
+            </div>
+          </div>
+
+          {properties.length > 0 && (
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Property</label>
+              <select value={propertyId} onChange={(e) => setPropertyId(e.target.value)} className="modern-input">
+                <option value="">None</option>
+                {properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              </select>
+            </div>
+          )}
+
+          {appliances.length > 0 && (
+            <div>
+              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Linked Appliance</label>
+              <select value={applianceId} onChange={(e) => setApplianceId(e.target.value)} className="modern-input">
+                <option value="">None</option>
+                {appliances.map((a) => <option key={a.id} value={a.id}>{a.name}{a.brand ? ` (${a.brand})` : ""}</option>)}
+              </select>
+            </div>
+          )}
+
           <div>
-            <label className="text-xs text-slate-400 mb-1 block">Property</label>
-            <select value={propertyId} onChange={(e) => setPropertyId(e.target.value)} className={inputClass}>
-              <option value="">None</option>
-              {properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
+            <label className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">Notes</label>
+            <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="modern-input" />
           </div>
-        )}
 
-        {appliances.length > 0 && (
-          <div>
-            <label className="text-xs text-slate-400 mb-1 block">Linked Appliance</label>
-            <select value={applianceId} onChange={(e) => setApplianceId(e.target.value)} className={inputClass}>
-              <option value="">None</option>
-              {appliances.map((a) => <option key={a.id} value={a.id}>{a.name}{a.brand ? ` (${a.brand})` : ""}</option>)}
-            </select>
+          <div className="flex gap-3 pt-2">
+            <button
+              onClick={handleSave}
+              disabled={saving || !title.trim()}
+              className="flex-1 bg-gradient-to-r from-teal-500 to-teal-600 text-white px-5 py-3 rounded-xl font-semibold apple-button shadow-sm disabled:opacity-50"
+            >
+              {saving ? "Saving..." : task ? "Update" : "Add Task"}
+            </button>
+            <button onClick={onCancel} className="apple-card rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 apple-button shadow-sm">
+              Cancel
+            </button>
           </div>
-        )}
-
-        <div>
-          <label className="text-xs text-slate-400 mb-1 block">Notes</label>
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className={inputClass} />
-        </div>
-
-        <div className="flex gap-3">
-          <button
-            onClick={handleSave}
-            disabled={saving || !title.trim()}
-            className="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-medium text-sm transition-colors disabled:opacity-50"
-          >
-            {saving ? "Saving..." : task ? "Update" : "Add Task"}
-          </button>
-          <button onClick={onCancel} className="px-6 py-2.5 rounded-xl bg-slate-800 text-slate-400 hover:bg-slate-700 text-sm transition-colors">
-            Cancel
-          </button>
         </div>
       </div>
     </div>
